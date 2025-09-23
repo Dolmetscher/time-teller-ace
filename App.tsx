@@ -40,7 +40,7 @@ const Clock: React.FC<{ hour: number; minute: number }> = ({ hour, minute }) => 
   const numbers = Array.from({ length: 12 }, (_, i) => i + 1);
 
   return (
-    <div className="relative w-64 h-64 md:w-80 md:h-80 mx-auto my-8">
+    <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 mx-auto my-4 sm:my-8">
       <div className="absolute inset-0 bg-white rounded-full shadow-2xl border-8 border-gray-700"></div>
       {/* Clock Numbers */}
       {numbers.map((num) => {
@@ -50,7 +50,7 @@ const Clock: React.FC<{ hour: number; minute: number }> = ({ hour, minute }) => 
         return (
           <div
             key={num}
-            className="absolute text-xl md:text-2xl font-bold text-gray-800"
+            className="absolute text-lg sm:text-xl md:text-2xl font-bold text-gray-800"
             style={{
               top: `${y}%`,
               left: `${x}%`,
@@ -87,7 +87,7 @@ interface OptionButtonProps {
 }
 
 const OptionButton: React.FC<OptionButtonProps> = ({ text, onClick, isSelected, isCorrect, isIncorrect, isRevealed }) => {
-  const baseClasses = "w-full text-center text-lg font-semibold p-4 my-2 rounded-xl shadow-md transition-all duration-200 ease-in-out transform focus:outline-none focus:ring-4 focus:ring-opacity-50";
+  const baseClasses = "w-full text-center text-base sm:text-lg font-semibold p-3 sm:p-4 my-2 rounded-xl shadow-md transition-all duration-200 ease-in-out transform focus:outline-none focus:ring-4 focus:ring-opacity-50";
   
   const stateClasses = useMemo(() => {
     if (isRevealed) {
@@ -203,17 +203,17 @@ const App: React.FC = () => {
   const isRevealed = gameState === GameState.Answered;
   
   return (
-    <main style={{fontFamily: "'Poppins', sans-serif"}} className="bg-blue-50 min-h-screen flex flex-col items-center justify-center p-4">
-      <div className="bg-gray-100 p-6 rounded-3xl shadow-xl w-full max-w-lg">
+    <main style={{fontFamily: "'Poppins', sans-serif"}} className="bg-blue-50 min-h-screen flex flex-col items-center justify-start sm:justify-center p-2 sm:p-4">
+      <div className="bg-gray-100 p-4 sm:p-6 rounded-3xl shadow-xl w-full max-w-lg">
         <header className="text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-800">What time is it?</h1>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">What time is it?</h1>
           <p className="text-gray-500">Question {currentQuestionIndex + 1} of {questions.length}</p>
           <ProgressBar current={currentQuestionIndex + 1} total={questions.length} />
         </header>
 
         <Clock hour={currentQuestion.time.hour} minute={currentQuestion.time.minute} />
         
-        <div className="mt-6">
+        <div className="mt-4 sm:mt-6">
           {currentQuestion.options.map((option, index) => (
             <OptionButton
               key={index}
@@ -227,11 +227,11 @@ const App: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-6 text-center">
+        <div className="mt-4 sm:mt-6 text-center">
             <button
                 onClick={handleNext}
                 disabled={selectedAnswerIndex === null}
-                className="w-full bg-green-500 text-white font-bold py-4 px-8 rounded-xl shadow-lg hover:bg-green-600 disabled:bg-gray-400 disabled:cursor-not-allowed disabled:shadow-none transition-all duration-300 text-xl transform hover:scale-105"
+                className="w-full bg-green-500 text-white font-bold py-3 sm:py-4 px-8 rounded-xl shadow-lg hover:bg-green-600 disabled:bg-gray-400 disabled:cursor-not-allowed disabled:shadow-none transition-all duration-300 text-lg sm:text-xl transform hover:scale-105"
             >
                 {gameState === GameState.Playing ? 'Check Answer' : 'Next'}
             </button>
